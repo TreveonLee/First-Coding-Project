@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Octane Roast — A Brand Film</title>
+<title>Rev’d Up — A Brand Film</title>
 <meta name="description" content="Start slow. Then arrive loud. A short brand film about coffee, mornings, and a green Challenger." />
 <meta name="theme-color" content="#08080a" />
 <style>
@@ -155,7 +155,8 @@ body::after{
   height:100svh;
   overflow:hidden;
   display:grid;
-  place-items:center;
+  align-items:end;
+  justify-items:center;
 }
 
 /* Video frame — reveals with a clip-path mask rather than movement */
@@ -190,9 +191,12 @@ body::after{
   inset:0;
   z-index:1;
   pointer-events:none;
+  /* Footage is bright golden-hour desert, so the copy needs a real scrim:
+     a light top wash to seat the masthead, and a deep bottom bed for the type. */
   background:
-    linear-gradient(180deg,rgba(8,8,10,.72) 0%,rgba(8,8,10,.12) 34%,rgba(8,8,10,.22) 62%,rgba(8,8,10,.88) 100%),
-    radial-gradient(110% 75% at 50% 55%,rgba(8,8,10,0) 40%,rgba(8,8,10,.62) 100%);
+    linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,.10) 22%,rgba(8,8,10,0) 40%),
+    linear-gradient(0deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.86) 18%,rgba(8,8,10,.52) 40%,rgba(8,8,10,.12) 62%,rgba(8,8,10,0) 78%),
+    radial-gradient(115% 80% at 50% 40%,rgba(8,8,10,0) 45%,rgba(8,8,10,.55) 100%);
 }
 /* Warm light bloom, keeps the coffee-shop temperature */
 .frame::before{
@@ -210,7 +214,7 @@ body::after{
   position:relative;
   z-index:3;
   width:min(1180px,88vw);
-  padding:0 0 clamp(2rem,7vh,5rem);
+  padding:0 0 clamp(3.5rem,11vh,7rem);
   text-align:center;
   opacity:calc(var(--enter) * (1 - var(--exit)));
   transform:translate3d(0,calc((1 - var(--enter)) * 22px - var(--exit) * 14px),0);
@@ -278,6 +282,9 @@ body::after{
   transition:transform .1s linear;
 }
 
+/* Hero carries the scroll cue underneath, so it sits a little higher */
+.scene--hero .copy{padding-bottom:clamp(6rem,17vh,10rem)}
+
 /* Opening curtain — held until the hero footage can actually paint */
 .curtain{
   position:fixed;
@@ -308,9 +315,11 @@ html:not(.js) .curtain{display:none}
 html.is-ready .scene--hero .line > span{--intro:0}
 .scene--hero .kicker,
 .scene--hero .deck,
+.scene--hero .cta,
 .scene--hero .cue{opacity:0;transition:opacity 1.2s .8s var(--ease)}
 html.is-ready .scene--hero .kicker,
-html.is-ready .scene--hero .deck{opacity:1}
+html.is-ready .scene--hero .deck,
+html.is-ready .scene--hero .cta{opacity:1}
 html.is-ready .scene--hero .cue{opacity:calc(1 - var(--p) * 4)}
 
 /* Scroll cue */
@@ -329,7 +338,9 @@ html.is-ready .scene--hero .cue{opacity:calc(1 - var(--p) * 4)}
   text-transform:uppercase;
   color:var(--cream-45);
   opacity:calc(1 - var(--p) * 4);
+  transition:color .5s var(--ease);
 }
+.cue:hover,.cue:focus-visible{color:var(--cream)}
 .cue i{
   display:block;
   width:1px;height:52px;
@@ -412,6 +423,15 @@ html.is-ready .scene--hero .cue{opacity:calc(1 - var(--p) * 4)}
   color:#140d05;
 }
 .cta:hover i,.cta:focus-visible i{width:38px;background:#140d05}
+
+/* Hero variant sits tighter under the deck */
+.cta--hero{
+  margin-top:clamp(1.5rem,3.6vh,2.4rem);
+  padding:.9rem 2rem;
+  background:rgba(8,8,10,.32);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
 :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 
 .colophon{
@@ -433,10 +453,12 @@ html.is-ready .scene--hero .cue{opacity:calc(1 - var(--p) * 4)}
 @media (max-width:768px){
   :root{--scene-h:210vh}
   .headline{letter-spacing:-.03em}
+  /* Narrow screens stack more lines, so the bottom bed reaches higher. */
   .frame::after{
     background:
-      linear-gradient(180deg,rgba(8,8,10,.78) 0%,rgba(8,8,10,.2) 30%,rgba(8,8,10,.3) 58%,rgba(8,8,10,.92) 100%),
-      radial-gradient(120% 70% at 50% 55%,rgba(8,8,10,0) 35%,rgba(8,8,10,.6) 100%);
+      linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,.12) 20%,rgba(8,8,10,0) 34%),
+      linear-gradient(0deg,rgba(8,8,10,.97) 0%,rgba(8,8,10,.9) 26%,rgba(8,8,10,.62) 48%,rgba(8,8,10,.2) 68%,rgba(8,8,10,0) 82%),
+      radial-gradient(125% 75% at 50% 38%,rgba(8,8,10,0) 40%,rgba(8,8,10,.5) 100%);
   }
 }
 @media (max-width:420px){
@@ -463,12 +485,12 @@ html:not(.js) .frame{clip-path:none;transform:none}
 </head>
 <body>
 
-<div class="curtain" id="curtain" aria-hidden="true"><span>Octane / Roast</span></div>
+<div class="curtain" id="curtain" aria-hidden="true"><span>Rev&rsquo;d Up</span></div>
 
 <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
 
 <header class="masthead">
-  <a class="wordmark" href="#top">Octane<span>&nbsp;/&nbsp;</span>Roast</a>
+  <a class="wordmark" href="#top">Rev&rsquo;d<span>&nbsp;</span>Up</a>
   <p class="masthead__meta">A brand film · 2026</p>
 </header>
 
@@ -487,6 +509,7 @@ html:not(.js) .frame{clip-path:none;transform:none}
       <div class="frame">
         <video
           src="media/01-storefront.mp4"
+          poster="media/01-storefront.jpg"
           autoplay muted loop playsinline preload="auto"
           disablepictureinpicture
           aria-label="A warm storefront at dawn as the camera pushes in"></video>
@@ -497,10 +520,11 @@ html:not(.js) .frame{clip-path:none;transform:none}
         <h1 class="headline">
           <span class="line"><span>Start Slow.</span></span>
         </h1>
-        <p class="deck">Doors open before the city does. Warm light, cold air, and the first pour of the day.</p>
+        <p class="deck">Doors open before the desert does. Warm light, cold air, and the first pour of the day.</p>
+        <a class="cta cta--hero" href="#scene-4" data-drive><span>Enter the Drive.</span><i aria-hidden="true"></i></a>
       </div>
 
-      <div class="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+      <a class="cue" href="#scene-2"><span>Scroll</span><i aria-hidden="true"></i></a>
     </div>
   </section>
 
@@ -510,6 +534,7 @@ html:not(.js) .frame{clip-path:none;transform:none}
       <div class="frame">
         <video
           data-src="media/02-passing.mp4"
+          data-poster="media/02-passing.jpg"
           muted loop playsinline preload="none"
           disablepictureinpicture
           aria-label="A car passing the entrance of the coffee shop"></video>
@@ -532,6 +557,7 @@ html:not(.js) .frame{clip-path:none;transform:none}
       <div class="frame">
         <video
           data-src="media/03-challenger.mp4"
+          data-poster="media/03-challenger.jpg"
           muted loop playsinline preload="none"
           disablepictureinpicture
           aria-label="The Challenger framed inside the coffee shop"></video>
@@ -560,6 +586,7 @@ html:not(.js) .frame{clip-path:none;transform:none}
       <div class="frame">
         <video
           data-src="media/04-drive.mp4"
+          data-poster="media/04-drive.jpg"
           muted loop playsinline preload="none"
           disablepictureinpicture
           aria-label="The green Dodge Challenger driving away down the road"></video>
@@ -581,10 +608,10 @@ html:not(.js) .frame{clip-path:none;transform:none}
       <p class="kicker">The End &mdash; And The Beginning</p>
       <h2 class="headline">Same Time<br />Tomorrow.</h2>
       <p class="deck">One street. One cup. One very green Challenger.</p>
-      <a class="cta" href="#top"><span>Enter the Drive.</span><i aria-hidden="true"></i></a>
+      <a class="cta" href="#scene-4" data-drive><span>Enter the Drive.</span><i aria-hidden="true"></i></a>
 
       <p class="colophon">
-        <span>Octane / Roast</span>
+        <span>Rev&rsquo;d Up Coffee</span>
         <span>Brand Film 2026</span>
         <span>Shot on location</span>
       </p>
@@ -671,8 +698,53 @@ html:not(.js) .frame{clip-path:none;transform:none}
     function ready() { v.classList.add("is-loaded"); }
     if (v.readyState >= 2) ready();
     v.addEventListener("loadeddata", ready, { once: true });
-    // If a file ever fails, the warm placeholder stays — layout never shifts.
-    v.addEventListener("error", function () { v.style.display = "none"; });
+    // A poster is a real frame from the clip, so the scene is never empty —
+    // show it as soon as it decodes, and keep it if the video itself fails.
+    v.addEventListener("loadedmetadata", ready);
+    v.addEventListener("error", ready);
+    var poster = v.getAttribute("poster");
+    if (poster) {
+      var img = new Image();
+      img.onload = ready;
+      img.src = poster;
+    }
+  });
+
+  /* --- "Enter the Drive" — jump to scene 4 and roll it from the top --- */
+  var driveScene = document.getElementById("scene-4");
+
+  function wake(v) {
+    if (!v) return;
+    if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; }
+    if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; }
+  }
+
+  function triggerDrive(e) {
+    if (e) e.preventDefault();
+    if (!driveScene) return;
+    var v = driveScene.querySelector("video");
+    wake(v);
+
+    // Land in the scene's fully-revealed hold, not at its very edge.
+    var y = driveScene.offsetTop + (driveScene.offsetHeight - window.innerHeight) * 0.42;
+    try {
+      window.scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
+    } catch (err) {
+      window.scrollTo(0, y);
+    }
+
+    if (!v || reduce.matches) return;
+    function roll() {
+      try { v.currentTime = 0; } catch (err) {}
+      var play = v.play();
+      if (play && play.catch) play.catch(function () {});
+    }
+    if (v.readyState >= 2) roll();
+    else v.addEventListener("loadeddata", roll, { once: true });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-drive]"), function (el) {
+    el.addEventListener("click", triggerDrive);
   });
 
   if ("IntersectionObserver" in window) {
@@ -680,9 +752,8 @@ html:not(.js) .frame{clip-path:none;transform:none}
     var preloader = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var v = e.target;
-        if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; }
-        preloader.unobserve(v);
+        wake(e.target);
+        preloader.unobserve(e.target);
       });
     }, { rootMargin: "120% 0px" });
 
@@ -705,7 +776,7 @@ html:not(.js) .frame{clip-path:none;transform:none}
     });
   } else {
     videos.forEach(function (v) {
-      if (v.dataset.src) v.src = v.dataset.src;
+      wake(v);
       var play = v.play();
       if (play && play.catch) play.catch(function () {});
     });
@@ -717,7 +788,7 @@ html:not(.js) .frame{clip-path:none;transform:none}
     videos.forEach(function (v) {
       v.removeAttribute("autoplay");
       v.preload = "auto";
-      if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; }
+      wake(v);
       v.load();
       v.pause();
       v.setAttribute("controls", "");
